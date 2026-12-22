@@ -77,6 +77,10 @@
 ### First real-build retro ✅
 - Fed real lessons from two site builds (Upasthiti, ICIDS 2026) back into the master. Headline fix: RLS-without-base-table-GRANTs silently broke two builds independently — now documented in the portal golden path, the migrations runbook, and `has_role.sql`'s own example. Plus: a discovery forced-question on existing operational workflows before automating, a `git remote` safety check in the deploy runbook, and a duplicate-form-surfaces gotcha.
 
+### Template fix: Turbopack root for Vercel ✅ (2026-12-06)
+- `template/next.config.ts` now sets `turbopack.root` and `outputFileTracingRoot` to the site repo root (one level above `template/`) instead of pinning `turbopack.root` to `template/`. The old value broke every `next/font/google` import on Vercel (Root Directory = `template`) while local builds stayed green. Found deploying `joules-shark-tank`.
+- Gotcha added to `docs/runbooks/platform-constraints.md`, with a pointer from `deploy.md`. Template `typecheck`, `test` (25/25), and `build` green.
+
 ## Status
 
 **Feature-complete per the charter + v5 backlog: Tier-1 MVP + portability + all Tier-2 + hardening + full §7 validation + skills-library expansion + first real-build retro.** Pushed to `github.com/PB515/IDP`. Next: validate the new skills on a real site build; the two overlap questions flagged in `CLAUDE.md`'s Known gaps.

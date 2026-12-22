@@ -4,7 +4,7 @@
 
 ## The hard rule
 
-**Run the production build locally before every push** — `cd template && npm run build`, not just `npm run dev`. The dev server silently runs past type errors; the production build runs the strict check the host runs, and catches them on your machine instead of as a red deploy. *(Bit the CA build twice — a type error invisible in `dev`.)*
+**Run the production build locally before every push** — `cd template && npm run build`, not just `npm run dev`. The dev server silently runs past type errors; the production build runs the strict check the host runs, and catches them on your machine instead of as a red deploy. *(Bit the CA build twice — a type error invisible in `dev`.)* A green local build is necessary but not sufficient: some failures only happen on Vercel (see `platform-constraints.md`, "Turbopack root must match Vercel's tracing root").
 
 ## Pre-flight (automatable — run these first)
 
